@@ -1,0 +1,128 @@
+═══════════════════════════════════════════════════════════════
+   ⚡ COACH MOHAMED ALI MECHI — Carte digitale
+   Design sportif · 3 langues (FR/EN/AR) · Clair & sombre
+═══════════════════════════════════════════════════════════════
+
+
+📁 STRUCTURE DES FICHIERS
+───────────────────────────────────────────────────────────────
+
+  index.html             → le modèle (NE PAS MODIFIER)
+  profile.js             → la configuration (ICI que tu modifies)
+  cv.pdf                 → ton CV (optionnel)
+  images/
+     ├── photo.jpg       → photo principale du coach
+     ├── before-1.jpg    → avant transformation
+     ├── after-1.jpg     → après transformation
+     ├── coach-1.jpg     → photo portfolio #1
+     ├── coach-2.jpg     → photo portfolio #2
+     └── coach-3.jpg     → photo portfolio #3
+
+
+🎨 DESIGN
+───────────────────────────────────────────────────────────────
+
+Palette "COACH POWER" :
+  • Noir carbone + Bleu électrique (#00d4ff) + Orange énergie (#ff6b35)
+  • Grille fine en fond (feeling salle de sport)
+  • Typographie OSWALD (uppercase, angulaire, sportive)
+  • Shapes angulaires (chips avec coin coupé)
+  • Lignes accent diagonales
+  • Bouton principal avec effet "shine" (reflet qui défile)
+  • Glow cyan sur les éléments interactifs
+
+
+🌐 LES 3 LANGUES
+───────────────────────────────────────────────────────────────
+
+Dans profile.js, les textes sont écrits en 3 langues :
+
+   title: {
+     fr: "Coach sportif & Préparateur physique",
+     en: "Fitness Coach & Personal Trainer",
+     ar: "مدرب رياضي ومحضر بدني"
+   }
+
+Le visiteur peut changer avec les boutons FR / EN / عربي en haut.
+L'arabe passe automatiquement en RTL avec la police Cairo.
+
+
+☀️ 🌙  THÈME CLAIR / SOMBRE
+───────────────────────────────────────────────────────────────
+
+Bouton soleil/lune en haut à droite. Choix mémorisé dans le
+navigateur.
+
+Pour changer le thème par défaut, modifie dans profile.js :
+
+   defaultTheme: "dark"      // ou "light"
+   defaultLang:  "fr"        // ou "en" ou "ar"
+
+
+✏️  COMMENT MODIFIER
+───────────────────────────────────────────────────────────────
+
+1. Ouvre profile.js avec un éditeur (VS Code, Bloc-notes...)
+2. Remplace :
+   - firstName / lastName
+   - phone / whatsapp (numéro)
+   - social (lien Instagram, TikTok...)
+   - about, services, qualifications...
+3. Ajoute les photos dans images/
+4. Enregistre
+
+C'EST TOUT. index.html lit automatiquement profile.js.
+
+
+📸 AJOUTER UNE PHOTO
+───────────────────────────────────────────────────────────────
+
+Pour "Portfolio" :
+   • Place la photo dans images/ (ex: coach-4.jpg)
+   • Dans profile.js, dans la liste "portfolio", ajoute :
+        "images/coach-4.jpg",
+
+Pour les transformations (before/after) :
+   • Place before-N.jpg et after-N.jpg dans images/
+   • Dans "transformations", ajoute un objet :
+        { before:"images/before-2.jpg", after:"images/after-2.jpg", label:{fr:"...",en:"...",ar:"..."} }
+
+
+🎬 VIDÉOS DANS LE PORTFOLIO
+───────────────────────────────────────────────────────────────
+
+Le portfolio accepte 3 formats :
+   • Image     : "images/coach-1.jpg"
+   • YouTube   : "https://youtu.be/xxxxxxxxxxx"
+   • Vidéo MP4 : "videos/entrainement.mp4"
+
+
+📊 STATS EN HAUT DE CARTE
+───────────────────────────────────────────────────────────────
+
+Les 3 stats se modifient dans profile.js :
+
+   stats: [
+     { value: "5+",   label: { fr:"Années..." } },
+     { value: "200+", label: { fr:"Clients..." } },
+     { value: "24/7", label: { fr:"Support..." } }
+   ]
+
+
+🌐 PUBLIER SUR GITHUB PAGES
+───────────────────────────────────────────────────────────────
+
+1. Créer un repo GitHub (ex: coach-mohamed)
+2. Uploader TOUS les fichiers (index.html, profile.js, cv.pdf, images/)
+3. Settings → Pages → Branch: main → Save
+4. Attendre 1-2 minutes
+5. L'adresse sera : https://votre-nom.github.io/coach-mohamed/
+
+
+💡 ASTUCE
+───────────────────────────────────────────────────────────────
+
+• Champ vide ("") = bouton/section disparaît automatiquement
+• draft:true sur un service = il est masqué
+• Pas de certificats ? Liste vide [] → section invisible
+• Même CV manquant ? Le bloc CV ne s'affiche pas
