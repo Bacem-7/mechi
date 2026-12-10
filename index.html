@@ -21,7 +21,6 @@
   --nav-bg:rgba(5,5,7,.65); --tag-bg:rgba(5,5,7,.75);
   --toast-bg:#f5f7fa; --toast-ink:#050507;
   --photo-grad:linear-gradient(135deg,#0a1a24,#0e1118);
-  --cv-bg:rgba(0,212,255,.1);
   --shadow:0 20px 60px rgba(0,0,0,.6);
   --meta:#050507;
 }
@@ -36,7 +35,6 @@
   --nav-bg:rgba(255,255,255,.78); --tag-bg:rgba(255,255,255,.85);
   --toast-bg:#0a0f1c; --toast-ink:#ffffff;
   --photo-grad:linear-gradient(135deg,#dde4ef,#f4f7fc);
-  --cv-bg:rgba(0,102,204,.1);
   --shadow:0 20px 55px rgba(10,15,28,.12);
   --meta:#eef2f8;
 }
@@ -51,8 +49,6 @@ body{
   transition:color .4s;
 }
 body[dir=rtl]{font-family:"Cairo","Rubik",system-ui,sans-serif}
-
-/* Fond quadrillé + glows */
 body::before{
   content:""; position:fixed; inset:0; z-index:-2;
   background:
@@ -125,7 +121,6 @@ svg.s{fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stro
   position:relative;
 }
 .hero{position:relative}
-/* Ligne accent angulaire */
 .hero::before{
   content:""; position:absolute; top:0; left:0; right:0; height:3px;
   background:linear-gradient(90deg, var(--accent) 0%, var(--a) 50%, var(--a2) 100%);
@@ -259,19 +254,6 @@ body[dir=rtl] .sub{text-transform:none; letter-spacing:0; font-size:13px}
 .cert:hover{transform:translateY(-2px); border-color:var(--a)}
 .cert svg{width:18px; height:18px; color:var(--a); flex:none}
 .cert img{width:100%; height:90px; object-fit:cover; border-radius:6px; display:block}
-
-/* =================== CV =================== */
-.cvrow{display:grid; gap:12px; margin-top:22px; padding:16px;
-  border-radius:12px; background:var(--card2); border:1px solid var(--line);
-  border-left:3px solid var(--accent)}
-.cvrow[hidden]{display:none}
-.cvrow .info{display:flex; align-items:center; gap:12px}
-.cvrow .info>svg{width:40px; height:40px; padding:9px; border-radius:8px;
-  background:var(--cv-bg); color:var(--a); flex:none}
-.cvrow strong{display:block; font-size:15px; font-weight:700}
-.cvrow small{color:var(--muted); font-size:12px}
-.cvrow .two{display:grid; grid-template-columns:1fr 1fr; gap:10px}
-.cvrow .btn{padding:12px 8px; font-size:13px}
 
 /* =================== PAIR =================== */
 .pair{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
@@ -410,9 +392,9 @@ a:focus-visible, button:focus-visible{outline:3px solid var(--a); outline-offset
 <script>
 const P = PROFILE;
 const UI = {
- en:{wa:"WhatsApp",ig:"Instagram",cv:"Download CV",save:"Save contact",share:"Share",about:"About",quals:"Qualifications",certs:"Certificates",cert:"Certificate",services:"Services",ask:"Ask on WhatsApp",askMsg:"Hello, I'm interested in: ",portfolio:"Portfolio",book:"Book a consultation",bookBtn:"Book now",bookMsg:"Hello, I'd like to book a consultation.",hello:"Hello, I'm reaching out from your card.",qr:"Alternative to NFC",call:"Call",copied:"Link copied",tap:"Let's go",view:"View",dl:"Download",cvh:"My CV",pdf:"PDF document",follow:"Follow me",ba:"Before & After",before:"Before",after:"After",theme:"Theme",credit:"Powered by",stats:"Stats"},
- fr:{wa:"WhatsApp",ig:"Instagram",cv:"Télécharger le CV",save:"Enregistrer",share:"Partager",about:"À propos",quals:"Qualifications",certs:"Certificats",cert:"Certificat",services:"Services",ask:"Demander sur WhatsApp",askMsg:"Bonjour, je suis intéressé(e) par : ",portfolio:"Portfolio",book:"Réserver une consultation",bookBtn:"Réserver maintenant",bookMsg:"Bonjour, je souhaite réserver une consultation.",hello:"Bonjour, je vous contacte depuis votre carte.",qr:"Alternative au NFC",call:"Appeler",copied:"Lien copié",tap:"C'est parti",view:"Voir",dl:"Télécharger",cvh:"Mon CV",pdf:"Document PDF",follow:"Suivez-moi",ba:"Avant / Après",before:"Avant",after:"Après",theme:"Thème",credit:"Propulsé par",stats:"Stats"},
- ar:{wa:"واتساب",ig:"إنستغرام",cv:"تحميل السيرة الذاتية",save:"حفظ جهة الاتصال",share:"مشاركة",about:"نبذة",quals:"المؤهلات",certs:"الشهادات",cert:"شهادة",services:"الخدمات",ask:"اسأل عبر واتساب",askMsg:"مرحبا، أنا مهتم بـ: ",portfolio:"الأعمال",book:"احجز استشارة",bookBtn:"احجز الآن",bookMsg:"مرحبا، أريد حجز استشارة.",hello:"مرحبا، نتواصل معاك من البطاقة.",qr:"بديل لـ NFC",call:"اتصل",copied:"تم نسخ الرابط",tap:"يلا نبدأو",view:"عرض",dl:"تحميل",cvh:"سيرتي الذاتية",pdf:"ملف PDF",follow:"تابعني",ba:"قبل / بعد",before:"قبل",after:"بعد",theme:"السمة",credit:"من تصميم",stats:"إحصائيات"}
+ en:{wa:"WhatsApp",ig:"Instagram",save:"Save contact",share:"Share",about:"About",quals:"Qualifications",certs:"Certificates",cert:"Certificate",services:"Services",ask:"Ask on WhatsApp",askMsg:"Hello, I'm interested in: ",portfolio:"Portfolio",book:"Book a consultation",bookBtn:"Book now",bookMsg:"Hello, I'd like to book a consultation.",hello:"Hello, I'm reaching out from your card.",call:"Call",copied:"Link copied",tap:"Let's go",follow:"Follow me",ba:"Before & After",before:"Before",after:"After",theme:"Theme",credit:"Powered by",stats:"Stats"},
+ fr:{wa:"WhatsApp",ig:"Instagram",save:"Enregistrer",share:"Partager",about:"À propos",quals:"Qualifications",certs:"Certificats",cert:"Certificat",services:"Services",ask:"Demander sur WhatsApp",askMsg:"Bonjour, je suis intéressé(e) par : ",portfolio:"Portfolio",book:"Réserver une consultation",bookBtn:"Réserver maintenant",bookMsg:"Bonjour, je souhaite réserver une consultation.",hello:"Bonjour, je vous contacte depuis votre carte.",call:"Appeler",copied:"Lien copié",tap:"C'est parti",follow:"Suivez-moi",ba:"Avant / Après",before:"Avant",after:"Après",theme:"Thème",credit:"Propulsé par",stats:"Stats"},
+ ar:{wa:"واتساب",ig:"إنستغرام",save:"حفظ جهة الاتصال",share:"مشاركة",about:"نبذة",quals:"المؤهلات",certs:"الشهادات",cert:"شهادة",services:"الخدمات",ask:"اسأل عبر واتساب",askMsg:"مرحبا، أنا مهتم بـ: ",portfolio:"الأعمال",book:"احجز استشارة",bookBtn:"احجز الآن",bookMsg:"مرحبا، أريد حجز استشارة.",hello:"مرحبا، نتواصل معاك من البطاقة.",call:"اتصل",copied:"تم نسخ الرابط",tap:"يلا نبدأو",follow:"تابعني",ba:"قبل / بعد",before:"قبل",after:"بعد",theme:"السمة",credit:"من تصميم",stats:"إحصائيات"}
 };
 const BR = {
 "instagram":{"name":"Instagram","bg":"radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)","fg":"#fff","p":"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"},
@@ -426,7 +408,6 @@ const I = {
  phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
  pin:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
  lang:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
- dl:'<path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/>',
  file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
  share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.7 6.8-4.4M8.6 13.3l6.8 4.4"/>',
  add:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
@@ -502,8 +483,7 @@ function render(first){
   h += `<section class="card reveal">${tx(P.about)?`<h2>${L.about}</h2><p>${esc(tx(P.about))}</p>`:''}
     ${quals?`<div class="gap"><h2>${L.quals}</h2></div><ul class="quals">${quals}</ul>`:''}
     ${(P.skills||[]).length?`<div class="chips">${P.skills.map(s=>`<span>${esc(tx(s))}</span>`).join('')}</div>`:''}
-    ${certs?`<p class="sub">${L.certs}</p><div class="certs">${certs}</div>`:''}
-    ${P.cv?`<div class="cvrow" id="cvRow" hidden><div class="info">${ic('file')}<div><strong>${L.cvh}</strong><small>${L.pdf}</small></div></div><div class="two"><a class="btn" href="${esc(P.cv)}" target="_blank" rel="noopener">${L.view}</a><a class="btn primary" href="${esc(P.cv)}" download>${ic('dl')}${L.dl}</a></div></div>`:''}</section>`;
+    ${certs?`<p class="sub">${L.certs}</p><div class="certs">${certs}</div>`:''}</section>`;
 
   const svcs = (P.services||[]).filter(s=>!s.draft);
   if (svcs.length) h += `<section class="card reveal"><h2>${L.services}</h2><div class="svc">${svcs.map((s,i)=>`<div class="it"><b>${String(i+1).padStart(2,'0')}</b><div><strong>${esc(tx(s.title))}</strong>${tx(s.desc)?`<small>${esc(tx(s.desc))}</small>`:''}</div></div>`).join('')}</div></section>`;
@@ -530,7 +510,7 @@ function render(first){
   const thb = document.getElementById('themeBtn');
   if (thb) thb.onclick = toggleTheme;
   $('#save').onclick = saveVcf; $('#share').onclick = share;
-  reveal(); initCmp(); initCar(); checkCV(); onScroll();
+  reveal(); initCmp(); initCar(); onScroll();
 }
 function reveal(){
   const els = [...document.querySelectorAll('.reveal')];
@@ -579,7 +559,6 @@ function initCar(){
     update();
   });
 }
-function checkCV(){ const b = $('#cvRow'); if (b && location.protocol.startsWith('http')) fetch(P.cv,{method:'HEAD'}).then(r=>{ if (r.ok) b.hidden = false; }).catch(()=>{}); else if (b) b.hidden = false; }
 let tick = false;
 function onScroll(){
   if (tick) return; tick = true;
