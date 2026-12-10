@@ -49,8 +49,8 @@ const PROFILE = {
   photo: "images/photo.jpg",
 
   /* ===== CONTACT ===== */
-  phone:    "+216 00 000 000",
-  whatsapp: "21600000000",      // chiffres seulement, sans + ni espaces
+  phone:    "+216 58263787",
+  whatsapp: "21658263787",      // chiffres seulement, sans + ni espaces
 
   /* ===== À PROPOS ===== */
   about: {
