@@ -38,11 +38,6 @@ const PROFILE = {
 
   /* ===== STATS (encadré en haut) =====
      Mets ici ce qui te différencie, pas forcément des années d'expérience.
-     Exemples adaptés à un coach qui démarre :
-       - "100%"  → engagement / motivation / passion
-       - "1-1"   → accompagnement personnel
-       - "7j/7"  → disponibilité
-       - "24/7"  → support WhatsApp
      Pour masquer la section stats : stats: []  */
   stats: [
     { value: "100%", label: { fr:"Passion & dévouement", en:"Passion & dedication",  ar:"شغف و التزام" } },
@@ -50,9 +45,8 @@ const PROFILE = {
     { value: "24/7", label: { fr:"Support WhatsApp",     en:"WhatsApp support",       ar:"دعم واتساب" } }
   ],
 
-  /* ===== PHOTO & CV ===== */
+  /* ===== PHOTO ===== */
   photo: "images/photo.jpg",
-  cv:    "cv.pdf",
 
   /* ===== CONTACT ===== */
   phone:    "+216 00 000 000",
@@ -65,9 +59,7 @@ const PROFILE = {
     ar: "مدرب رياضي شغوف، نحط كل طاقتي باش تلحق أهدافك. تنجّم تنقص من وزنك، تبني عضلات، ولاّ ترجع تلياقة — نرافقك خطوة خطوة ببرنامج مناسب لمستواك و لوقتك. الانضباط، التحفيز و النتائج — هاكا موطويا."
   },
 
-  /* ===== APPROCHE / MES VALEURS =====
-     (anciennement "qualifications" — maintenant utilisé pour montrer
-     ce qui te rend unique en tant que coach qui démarre)  */
+  /* ===== APPROCHE / MES VALEURS ===== */
   qualifications: [
     {
       title: { fr:"Motivation infinie",    en:"Endless motivation",     ar:"تحفيز بلا حدود" },
@@ -100,8 +92,7 @@ const PROFILE = {
   ],
 
   /* ===== SERVICES =====
-     draft:true pour masquer un service en attendant
-     Enlève simplement draft:true pour l'afficher  */
+     draft:true pour masquer un service en attendant  */
   services: [
     {
       title: { fr:"Coaching en ligne",         en:"Online coaching",          ar:"كوتشينج أونلاين" },
@@ -117,15 +108,18 @@ const PROFILE = {
     }
   ],
 
-  /* ===== TRANSFORMATIONS (avant/après) =====
-     Laisser le tableau vide [] tant que tu n'as pas de vraie transformation :
-     la section disparaît automatiquement.  */
+  /* ===== TRANSFORMATIONS (avant / après) =====
+     Le site affiche automatiquement un slider interactif.
+     Mets tes 2 photos dans le dossier images/ avec ces noms exacts :
+        images/before-1.jpg
+        images/after-1.jpg
+     Pour plus de transformations, ajoute d'autres objets dans la liste. */
   transformations: [
-    // {
-    //   before: "images/before-1.jpg",
-    //   after:  "images/after-1.jpg",
-    //   label:  { fr:"12 semaines de transformation", en:"12-week transformation", ar:"تحول في 12 أسبوع" }
-    // }
+    {
+      before: "images/before-1.jpg",
+      after:  "images/after-1.jpg",
+      label:  { fr:"12 semaines de transformation", en:"12-week transformation", ar:"تحول في 12 أسبوع" }
+    }
   ],
 
   /* ===== PORTFOLIO (photos, vidéos MP4, YouTube) ===== */
